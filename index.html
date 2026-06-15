@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fynnfolio</title>
+    <link rel="icon" type="image/x-icon" href="/img/patrick.jpg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://kit.fontawesome.com/28e090a4f8.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <i id="toggleMode" class="fa-solid fa-moon fa-2xl"></i>
+    </header>
+
+    <main>
+      <div id="greetContainer">
+        <h1>Hi!</h1>
+        <h2>ich bin Fynn</h2>
+        <h3 id="typewriter"></h3>
+      </div>
+
+      <div id="mainContainer">
+        <div class="card" data-tab="aboutMe">About Me</div>
+        <div class="card" data-tab="projects">Projekte</div>
+        <div class="card" data-tab="offtopic">Dies und Das</div>
+      </div>
+
+      <div id="socialBorder"></div>
+
+      <div id="socials">
+        <a href="https://github.com/eiermaler07" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-github fa-2xl"></i>
+        </a>
+
+        <a href="https://open.spotify.com/user/t8aupfk2tmjxzioyqferbpj7k?si=a26fcad42136442e" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-spotify fa-2xl"></i>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; Fynn Künstler</p>
+    </footer>
+
+    <div id="overlay">
+
+      <!-- ── About Me ── -->
+      <div id="sheet-aboutMe" class="sheet">
+        <i class="closeSheet fa-solid fa-x fa-xl"></i>
+        <h2>about</h2>
+
+        <p class="sheet-intro">
+          ich bin 18, komme aus sachsen-anhalt und interessiere mich seit ein paar jahren für it und webentwicklung.
+          ich mag es, dinge selbst zu bauen – egal ob kleine tools, webseiten oder hardware-projekte.
+          nach dem abi starte ich eine ausbildung als fachinformatiker, danach folgt ein studium im it-bereich.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-block">
+            <span class="info-label">alter</span>
+            <span class="info-value">18</span>
+          </div>
+          <div class="info-block">
+            <span class="info-label">ort</span>
+            <span class="info-value">sachsen-anhalt</span>
+          </div>
+          <div class="info-block">
+            <span class="info-label">status</span>
+            <span class="info-value">abitur</span>
+          </div>
+          <div class="info-block">
+            <span class="info-label">danach</span>
+            <span class="info-value">fisi ausbildung</span>
+          </div>
+        </div>
+
+        <div class="sheet-divider"></div>
+
+        <p class="info-label" style="margin-bottom: 0.75rem;">stack</p>
+        <div class="project-tags">
+          <span class="tag">html</span>
+          <span class="tag">css</span>
+          <span class="tag">javascript</span>
+          <span class="tag">python</span>
+        </div>
+      </div>
+
+      <!-- ── Projekte ── -->
+      <div id="sheet-projects" class="sheet">
+        <i class="closeSheet fa-solid fa-x fa-xl"></i>
+        <h2>work</h2>
+
+        <div id="projects-list" style="margin-top: 2rem; display: flex; flex-direction: column; gap: 12px;"></div>
+
+        <div id="project-detail-view">
+          <button id="back-to-projects">
+            <i class="fa-solid fa-arrow-left"></i> zurück
+          </button>
+          <h3 id="detail-name"></h3>
+          <p id="detail-desc" style="margin-top: 0.5rem; opacity: 0.8;"></p>
+          <p id="detail-detail" style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.65; line-height: 1.7;"></p>
+          <p style="margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.5;">
+            arbeitszeit: <span id="detail-time"></span>
+          </p>
+          <div id="detail-tags" style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 8px;"></div>
+          <a id="detail-link" href="#" target="_blank" rel="noopener" class="project-link">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ── Dies und Das ── -->
+      <div id="sheet-offtopic" class="sheet">
+        <i class="closeSheet fa-solid fa-x fa-xl"></i>
+        <h2>misc</h2>
+
+        <div class="misc-grid">
+          <div class="misc-block">
+            <p class="info-label">tools</p>
+            <ul class="misc-list">
+              <li>vs code</li>
+              <li>spotify</li>
+              <li>linux / root server</li>
+              <li>3d drucker</li>
+            </ul>
+          </div>
+          <div class="misc-block">
+            <p class="info-label">freizeit</p>
+            <ul class="misc-list">
+              <li>animes & mangas</li>
+              <li>zocken</li>
+              <li>neue dinge ausprobieren</li>
+              <li>hardware basteln</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sheet-divider"></div>
+
+        <div class="misc-block">
+          <p class="info-label">musik</p>
+          <p class="misc-text">kein fester geschmack – ich höre einfach, worauf ich gerade lust habe.</p>
+        </div>
+
+        <div class="sheet-divider"></div>
+
+        <div class="misc-block">
+          <p class="info-label">aktuell</p>
+          <p class="misc-text">beschäftige mich viel mit hardware-projekten und lerne nebenher weiter programmieren.</p>
+        </div>
+      </div>
+
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

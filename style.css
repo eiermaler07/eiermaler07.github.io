@@ -1,0 +1,429 @@
+:root {
+  --bg: #eaddcf;
+  --fg: #4a443f;
+  --card-bg: rgba(255, 255, 255, 0.3);
+  --card-border: #bcac9a;
+  --accent: #8b7355;
+}
+body.dark {
+  --bg: #1e293b;
+  --fg: #cbd5e1;
+  --card-bg: #263244;
+  --card-border: #334155;
+  --accent: #38bdf8;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: sans-serif;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ── Header ── */
+header {
+  height: 10svh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 2.5%;
+}
+#toggleMode {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+#toggleMode:hover {
+  color: var(--accent);
+}
+
+/* ── Main ── */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 85svh;
+}
+
+/* ── Greet ── */
+#greetContainer {
+  width: 100%;
+  min-height: 30svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1.1;
+}
+h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+}
+#typewriter {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  min-height: clamp(1.5rem, 4vw, 2.5rem);
+  border-right: 3px solid var(--accent);
+  width: fit-content;
+  padding-right: 5px;
+  animation: blink 0.8s step-end infinite;
+}
+h1,
+h2,
+h3 {
+  margin-left: clamp(5%, 15vw, 8%);
+}
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* ── Nav Cards ── */
+#mainContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  min-height: 40svh;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 0rem 1rem;
+}
+.card {
+  background: var(--card-bg);
+  border: 0.2rem solid var(--card-border);
+  color: var(--fg);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  min-width: 10rem;
+  max-width: 300px;
+  width: 60%;
+  height: 10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
+    border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+.card:active {
+  transform: translateY(-2px);
+}
+
+/* ── Socials ── */
+#socialBorder {
+  width: 75%;
+  border-top: 0.1rem solid var(--card-border);
+  margin: 1rem 0 2rem;
+}
+#socials {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+#socials a {
+  color: var(--fg);
+  transition: color 0.25s ease;
+}
+i {
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+i:hover {
+  color: var(--accent);
+}
+
+/* ── Footer ── */
+footer {
+  height: 5svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ── Overlay ── */
+#overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+  transition: background 0.4s ease;
+  will-change: background;
+}
+#overlay.visible {
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: auto;
+}
+
+/* ── Sheets ── */
+.sheet {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  max-width: 800px;
+  height: 85vh;
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: 2rem 2rem 0 0;
+  padding: 3rem 2rem;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;       /* kein scroll auf dem sheet selbst */
+  transform: translateY(200%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.sheet.open {
+  transform: translateY(0);
+}
+.closeSheet {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  opacity: 0.45;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+.closeSheet:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* ── Projekt-Liste (scrollbar) ── */
+#projects-list {
+  overflow-y: auto;
+  max-height: calc(85vh - 7rem);
+  padding-right: 4px;
+}
+
+/* ── Projekt-Card (in der Liste) ── */
+.project-card {
+  border: 0.15rem solid var(--card-border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.project-card:hover {
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+.project-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.project-card h3 {
+  margin-left: 0;
+  font-size: 1rem;
+  font-weight: bold;
+}
+.project-desc {
+  font-size: 0.85rem;
+  opacity: 0.65;
+  margin-top: 0.25rem;
+}
+.project-arrow {
+  opacity: 0.3;
+  flex-shrink: 0;
+  font-size: 0.75rem !important;
+  cursor: default;
+}
+.project-card:hover .project-arrow {
+  opacity: 0.8;
+  color: var(--accent);
+}
+
+/* ── Tags ── */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.75rem;
+}
+.tag {
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 0.1rem solid var(--card-border);
+  opacity: 0.7;
+}
+
+/* ── Projekt-Detail (slide-in Panel) ── */
+#project-detail-view {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  border-radius: 2rem 2rem 0 0;
+  padding: 3rem 2rem;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#project-detail-view.open {
+  transform: translateX(0);
+}
+#project-detail-view h3 {
+  margin-left: 0;
+  font-size: 1.4rem;
+  margin-top: 1.5rem;
+}
+#back-to-projects {
+  background: none;
+  border: none;
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.9rem;
+  opacity: 0.55;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s ease;
+}
+#back-to-projects:hover {
+  opacity: 1;
+}
+
+/* ── Projekt-Link Button ── */
+.project-link {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 0.6rem 1.2rem;
+  border: 0.15rem solid var(--accent);
+  border-radius: 0.5rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+  width: fit-content;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.project-link:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ── Responsive ── */
+@media (pointer: coarse) {
+  header {
+    height: unset;
+    padding: 1rem;
+  }
+  #toggleMode {
+    position: absolute;
+    right: 1.5rem;
+    top: 2rem;
+  }
+  main {
+    min-height: unset;
+  }
+  #greetContainer {
+    min-height: 100svh;
+  }
+  #mainContainer {
+    min-height: unset;
+    padding: 2rem 0;
+  }
+  #socialBorder {
+    margin-top: 3rem;
+    margin-bottom: 0;
+  }
+  #socials {
+    height: 10svh;
+  }
+  footer {
+    height: 5rem;
+  }
+}
+
+/* ── Sheet Intro Text ── */
+.sheet-intro {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  opacity: 0.65;
+  line-height: 1.9;
+}
+
+/* ── Sheet Divider ── */
+.sheet-divider {
+  width: 100%;
+  border-top: 0.1rem solid var(--card-border);
+  margin: 1.75rem 0;
+  opacity: 0.5;
+}
+
+/* ── Info Grid (About) ── */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 1.75rem;
+}
+.info-block {
+  background: var(--card-bg);
+  border: 0.15rem solid var(--card-border);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.info-label {
+  font-size: 0.75rem;
+  opacity: 0.45;
+  text-transform: lowercase;
+  letter-spacing: 0.05em;
+}
+.info-value {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* ── Misc Grid (Dies und Das) ── */
+.misc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 1.75rem;
+}
+.misc-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.misc-list {
+  list-style: none;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+.misc-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  opacity: 0.75;
+}
